@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DSA Visualizer — Abdulnabi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">DSA<span>Viz</span></div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="sorting">⟳ Sorting</button>
+      <button class="tab-btn" data-tab="searching">⌕ Searching</button>
+      <button class="tab-btn" data-tab="stack-queue">⊞ Stack & Queue</button>
+      <button class="tab-btn" data-tab="linked-list">⬡ Linked List</button>
+    </nav>
+    <div class="author">by Abdulnabi</div>
+  </header>
+
+  <!-- ===== SORTING TAB ===== -->
+  <section id="tab-sorting" class="tab-content active">
+    <div class="algo-bar">
+      <button class="algo-btn active" data-algo="bubble">Bubble Sort</button>
+      <button class="algo-btn" data-algo="selection">Selection Sort</button>
+      <button class="algo-btn" data-algo="insertion">Insertion Sort</button>
+      <button class="algo-btn" data-algo="merge">Merge Sort</button>
+      <button class="algo-btn" data-algo="quick">Quick Sort</button>
+    </div>
+
+    <div class="viz-area" id="sorting-viz">
+      <div class="bars-container" id="bars-container"></div>
+    </div>
+
+    <div class="info-strip">
+      <span>Comparisons: <b id="sort-comparisons">0</b></span>
+      <span>Swaps: <b id="sort-swaps">0</b></span>
+      <span>Time: <b id="sort-complexity">—</b></span>
+      <span>Space: <b id="sort-space">—</b></span>
+    </div>
+
+    <div class="step-description" id="sort-step-desc">Press Start to begin visualization.</div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Array Size <span id="size-val">30</span></label>
+        <input type="range" id="array-size" min="10" max="60" value="30"/>
+      </div>
+      <div class="control-group">
+        <label>Speed <span id="speed-val">Medium</span></label>
+        <input type="range" id="sort-speed" min="1" max="5" value="3"/>
+      </div>
+      <div class="btn-row">
+        <button class="ctrl-btn accent" id="sort-start-btn">▶ Start</button>
+        <button class="ctrl-btn" id="sort-pause-btn" disabled>⏸ Pause</button>
+        <button class="ctrl-btn" id="sort-reset-btn">↺ Reset</button>
+        <button class="ctrl-btn" id="sort-new-btn">⟳ New Array</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEARCHING TAB ===== -->
+  <section id="tab-searching" class="tab-content">
+    <div class="algo-bar">
+      <button class="algo-btn active" data-algo="binary">Binary Search</button>
+      <button class="algo-btn" data-algo="linear">Linear Search</button>
+    </div>
+
+    <div class="viz-area" id="searching-viz">
+      <div class="search-array-wrap">
+        <div class="bars-container" id="search-bars-container"></div>
+        <div id="pointer-row"></div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <span>Steps: <b id="search-steps">0</b></span>
+      <span>Status: <b id="search-status">—</b></span>
+      <span>Time: <b id="search-complexity">—</b></span>
+    </div>
+
+    <div class="step-description" id="search-step-desc">Enter a target value and press Search.</div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Target Value</label>
+        <input type="number" id="search-target" min="1" max="99" placeholder="e.g. 42" class="num-input"/>
+      </div>
+      <div class="control-group">
+        <label>Speed <span id="search-speed-val">Medium</span></label>
+        <input type="range" id="search-speed" min="1" max="5" value="3"/>
+      </div>
+      <div class="btn-row">
+        <button class="ctrl-btn accent" id="search-start-btn">⌕ Search</button>
+        <button class="ctrl-btn" id="search-reset-btn">↺ Reset</button>
+        <button class="ctrl-btn" id="search-new-btn">⟳ New Array</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STACK & QUEUE TAB ===== -->
+  <section id="tab-stack-queue" class="tab-content">
+    <div class="algo-bar">
+      <button class="algo-btn active" data-algo="stack">Stack</button>
+      <button class="algo-btn" data-algo="queue">Queue</button>
+    </div>
+
+    <div class="sq-container">
+      <!-- Stack View -->
+      <div id="stack-view" class="sq-view active">
+        <div class="sq-label">STACK <span class="badge">LIFO</span></div>
+        <div class="stack-visual" id="stack-visual">
+          <div class="stack-empty-msg">Stack is empty</div>
+        </div>
+        <div class="sq-pointer" id="stack-top-pointer">← TOP</div>
+      </div>
+
+      <!-- Queue View -->
+      <div id="queue-view" class="sq-view">
+        <div class="sq-label">QUEUE <span class="badge">FIFO</span></div>
+        <div class="queue-track">
+          <div class="queue-end-label">FRONT →</div>
+          <div class="queue-visual" id="queue-visual">
+            <div class="stack-empty-msg">Queue is empty</div>
+          </div>
+          <div class="queue-end-label">← REAR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <span>Size: <b id="sq-size">0</b></span>
+      <span>Last Op: <b id="sq-last-op">—</b></span>
+    </div>
+
+    <div class="step-description" id="sq-step-desc">Use the controls below to push/pop/enqueue/dequeue.</div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Value</label>
+        <input type="number" id="sq-value" min="1" max="99" placeholder="e.g. 25" class="num-input"/>
+      </div>
+      <div class="btn-row" id="stack-btns">
+        <button class="ctrl-btn accent" id="push-btn">⬆ Push</button>
+        <button class="ctrl-btn" id="pop-btn">⬇ Pop</button>
+        <button class="ctrl-btn" id="peek-btn">👁 Peek</button>
+        <button class="ctrl-btn" id="sq-clear-btn">🗑 Clear</button>
+      </div>
+      <div class="btn-row hidden" id="queue-btns">
+        <button class="ctrl-btn accent" id="enqueue-btn">⬆ Enqueue</button>
+        <button class="ctrl-btn" id="dequeue-btn">⬇ Dequeue</button>
+        <button class="ctrl-btn" id="front-btn">👁 Front</button>
+        <button class="ctrl-btn" id="q-clear-btn">🗑 Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LINKED LIST TAB ===== -->
+  <section id="tab-linked-list" class="tab-content">
+    <div class="algo-bar">
+      <button class="algo-btn active" data-algo="singly">Singly Linked</button>
+      <button class="algo-btn" data-algo="doubly">Doubly Linked</button>
+    </div>
+
+    <div class="viz-area" id="ll-viz">
+      <div class="ll-canvas" id="ll-canvas">
+        <div class="ll-empty-msg">List is empty. Add nodes below.</div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <span>Length: <b id="ll-length">0</b></span>
+      <span>Last Op: <b id="ll-last-op">—</b></span>
+      <span>Head: <b id="ll-head">null</b></span>
+      <span>Tail: <b id="ll-tail">null</b></span>
+    </div>
+
+    <div class="step-description" id="ll-step-desc">Insert, delete, or search nodes in the linked list.</div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Value</label>
+        <input type="number" id="ll-value" min="1" max="99" placeholder="e.g. 17" class="num-input"/>
+      </div>
+      <div class="control-group">
+        <label>Position (optional)</label>
+        <input type="number" id="ll-position" min="0" placeholder="index" class="num-input"/>
+      </div>
+      <div class="btn-row">
+        <button class="ctrl-btn accent" id="ll-insert-head-btn">⊕ Insert Head</button>
+        <button class="ctrl-btn accent2" id="ll-insert-tail-btn">⊕ Insert Tail</button>
+        <button class="ctrl-btn" id="ll-insert-pos-btn">⊕ Insert at Pos</button>
+        <button class="ctrl-btn danger" id="ll-delete-btn">⊖ Delete</button>
+        <button class="ctrl-btn" id="ll-search-btn">⌕ Search</button>
+        <button class="ctrl-btn" id="ll-traverse-btn">▶ Traverse</button>
+        <button class="ctrl-btn" id="ll-clear-btn">🗑 Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Completion Overlay -->
+  <div id="completion-overlay" class="hidden">
+    <div class="completion-box">
+      <div class="completion-icon">✓</div>
+      <div class="completion-title" id="completion-title">Sorting Complete!</div>
+      <div class="completion-stats" id="completion-stats"></div>
+      <button class="ctrl-btn accent" onclick="closeOverlay()">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
